@@ -8,6 +8,9 @@ optimized bprop megakernel (CuTe DSL / CUTLASS / NVSHMEM).
 Layout:
 
 ```
+cutedsl_megamoe/        # clone of gitlab bangyus/cutedsl_megamoe (latest main; unmodified)
+megamoe/                # hackable single-call CuTe DSL MXFP8 mega-kernel forward
+                        # for the torch pipeline (see megamoe/README.md)
 pt/                     # the pure-PyTorch package ("pt" = PyTorch transparent impl)
   config.py             # EpConfig — EP sizing + expert->rank sharding
   reference.py          # single-process full-expert MoE oracle (autograd-native)

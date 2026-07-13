@@ -1,0 +1,13 @@
+path,algo,comm_backend,compute_kernel,quant_timed,weight_dtype,input_dtype,act_compute_dtype,tokens_per_rank,gpus,num_experts,top_k,hidden,inter,e2e_us_p50,e2e_us_min,e2e_us_max,tok_s
+megamoe,mega,fused_symm_mega,mxfp8_e4m3_megamoe_hackable@base-balanced,act,mxfp8_e4m3_block32,bfloat16,mxfp8_e4m3_block32,512,4,256,8,7168,2048,816.7,774.4,3776.0,2507640.5
+megamoe,mega,fused_symm_mega,mxfp8_e4m3_megamoe_hackable@ifr-balanced,act,mxfp8_e4m3_block32,bfloat16,mxfp8_e4m3_block32,512,4,256,8,7168,2048,799.7,769.2,2348.4,2561024.4
+megamoe,mega,fused_symm_mega,mxfp8_e4m3_megamoe_hackable@pre-balanced,act,mxfp8_e4m3_block32,bfloat16,mxfp8_e4m3_block32,512,4,256,8,7168,2048,851.1,829.5,3625.0,2406241.2
+megamoe,mega,fused_symm_mega,mxfp8_e4m3_megamoe_hackable@base-power_law,act,mxfp8_e4m3_block32,bfloat16,mxfp8_e4m3_block32,512,4,256,8,7168,2048,832.8,811.3,1004.7,2459079.4
+megamoe,mega,fused_symm_mega,mxfp8_e4m3_megamoe_hackable@ifr-power_law,act,mxfp8_e4m3_block32,bfloat16,mxfp8_e4m3_block32,512,4,256,8,7168,2048,842.3,799.6,2557.8,2431426.1
+megamoe,mega,fused_symm_mega,mxfp8_e4m3_megamoe_hackable@pre-power_law,act,mxfp8_e4m3_block32,bfloat16,mxfp8_e4m3_block32,512,4,256,8,7168,2048,878.2,855.4,1063.9,2331979.0
+megamoe,mega,fused_symm_mega,mxfp8_e4m3_megamoe_hackable@base-balanced,act,mxfp8_e4m3_block32,bfloat16,mxfp8_e4m3_block32,2048,4,256,8,7168,2048,1181.6,1124.2,4137.8,6932784.6
+megamoe,mega,fused_symm_mega,mxfp8_e4m3_megamoe_hackable@ifr-balanced,act,mxfp8_e4m3_block32,bfloat16,mxfp8_e4m3_block32,2048,4,256,8,7168,2048,1126.2,1073.6,2411.3,7273863.9
+megamoe,mega,fused_symm_mega,mxfp8_e4m3_megamoe_hackable@pre-balanced,act,mxfp8_e4m3_block32,bfloat16,mxfp8_e4m3_block32,2048,4,256,8,7168,2048,1150.0,1125.1,1332.9,7123676.7
+megamoe,mega,fused_symm_mega,mxfp8_e4m3_megamoe_hackable@base-power_law,act,mxfp8_e4m3_block32,bfloat16,mxfp8_e4m3_block32,2048,4,256,8,7168,2048,1291.6,1256.3,2706.5,6342756.6
+megamoe,mega,fused_symm_mega,mxfp8_e4m3_megamoe_hackable@ifr-power_law,act,mxfp8_e4m3_block32,bfloat16,mxfp8_e4m3_block32,2048,4,256,8,7168,2048,1266.4,1216.9,3286.1,6468730.1
+megamoe,mega,fused_symm_mega,mxfp8_e4m3_megamoe_hackable@pre-power_law,act,mxfp8_e4m3_block32,bfloat16,mxfp8_e4m3_block32,2048,4,256,8,7168,2048,1452.7,1334.9,2737.8,5639325.6

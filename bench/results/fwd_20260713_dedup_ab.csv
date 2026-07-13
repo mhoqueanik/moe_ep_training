@@ -1,0 +1,9 @@
+path,algo,comm_backend,compute_kernel,quant_timed,weight_dtype,input_dtype,act_compute_dtype,tokens_per_rank,gpus,num_experts,top_k,hidden,inter,e2e_us_p50,e2e_us_min,e2e_us_max,tok_s
+megamoe,mega,fused_symm_mega,mxfp8_e4m3_megamoe_hackable@base-balanced,act,mxfp8_e4m3_block32,bfloat16,mxfp8_e4m3_block32,512,4,256,8,7168,2048,844.0,797.0,3157.1,2426494.3
+megamoe,mega,fused_symm_mega,mxfp8_e4m3_megamoe_hackable@dedup-balanced,act,mxfp8_e4m3_block32,bfloat16,mxfp8_e4m3_block32,512,4,256,8,7168,2048,833.0,814.4,1046.3,2458607.1
+megamoe,mega,fused_symm_mega,mxfp8_e4m3_megamoe_hackable@base-power_law,act,mxfp8_e4m3_block32,bfloat16,mxfp8_e4m3_block32,512,4,256,8,7168,2048,860.2,812.6,4329.6,2380908.1
+megamoe,mega,fused_symm_mega,mxfp8_e4m3_megamoe_hackable@dedup-power_law,act,mxfp8_e4m3_block32,bfloat16,mxfp8_e4m3_block32,512,4,256,8,7168,2048,936.2,899.6,1983.0,2187473.3
+megamoe,mega,fused_symm_mega,mxfp8_e4m3_megamoe_hackable@base-balanced,act,mxfp8_e4m3_block32,bfloat16,mxfp8_e4m3_block32,2048,4,256,8,7168,2048,1186.7,1120.1,4768.2,6903153.7
+megamoe,mega,fused_symm_mega,mxfp8_e4m3_megamoe_hackable@dedup-balanced,act,mxfp8_e4m3_block32,bfloat16,mxfp8_e4m3_block32,2048,4,256,8,7168,2048,1309.5,1226.6,4996.9,6256032.8
+megamoe,mega,fused_symm_mega,mxfp8_e4m3_megamoe_hackable@base-power_law,act,mxfp8_e4m3_block32,bfloat16,mxfp8_e4m3_block32,2048,4,256,8,7168,2048,1353.9,1276.2,4593.7,6050722.2
+megamoe,mega,fused_symm_mega,mxfp8_e4m3_megamoe_hackable@dedup-power_law,act,mxfp8_e4m3_block32,bfloat16,mxfp8_e4m3_block32,2048,4,256,8,7168,2048,1485.8,1459.1,2509.7,5513557.8

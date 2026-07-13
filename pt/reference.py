@@ -56,5 +56,8 @@ class ReferenceMoE(nn.Module):
         y_flat = y_grouped[inv_sort_idx]
 
         y_tk = y_flat.view(num_tokens, top_k, -1)
-        out = (y_tk.float() * topk_weights.float().unsqueeze(-1)).sum(dim=1)
+        # Combine in at least fp32 (mirrors the EP layer) but never downcast:
+        # fp64 stays fp64 so the oracle is exact under gradcheck/naive tests.
+        acc = torch.promote_types(hidden_states.dtype, torch.float32)
+        out = (y_tk.to(acc) * topk_weights.to(acc).unsqueeze(-1)).sum(dim=1)
         return out.to(hidden_states.dtype)

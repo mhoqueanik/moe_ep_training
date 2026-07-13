@@ -1,0 +1,9 @@
+path,algo,comm_backend,compute_kernel,quant_timed,weight_dtype,input_dtype,act_compute_dtype,tokens_per_rank,gpus,num_experts,top_k,hidden,inter,e2e_us_p50,e2e_us_min,e2e_us_max,tok_s
+megamoe,mega,fused_symm_mega,nvfp4_megamoe_hackable,act,nvfp4_block16,bfloat16,nvfp4_block16,8,4,256,8,7168,2048,563.6,546.0,779.2,56779.5
+megamoe,mega,fused_symm_mega,nvfp4_megamoe_hackable_tq,act,nvfp4_block16,bfloat16,nvfp4_block16,8,4,256,8,7168,2048,601.7,585.4,806.3,53185.8
+megamoe,mega,fused_symm_mega,nvfp4_megamoe_hackable,act,nvfp4_block16,bfloat16,nvfp4_block16,64,4,256,8,7168,2048,770.3,695.4,3764.4,332343.2
+megamoe,mega,fused_symm_mega,nvfp4_megamoe_hackable_tq,act,nvfp4_block16,bfloat16,nvfp4_block16,64,4,256,8,7168,2048,783.5,701.8,3706.1,326750.7
+megamoe,mega,fused_symm_mega,nvfp4_megamoe_hackable,act,nvfp4_block16,bfloat16,nvfp4_block16,512,4,256,8,7168,2048,713.3,698.3,1000.5,2871178.2
+megamoe,mega,fused_symm_mega,nvfp4_megamoe_hackable_tq,act,nvfp4_block16,bfloat16,nvfp4_block16,512,4,256,8,7168,2048,866.4,762.0,4932.1,2363804.2
+megamoe,mega,fused_symm_mega,nvfp4_megamoe_hackable,act,nvfp4_block16,bfloat16,nvfp4_block16,2048,4,256,8,7168,2048,1504.5,1425.8,7209.3,5444955.1
+megamoe,mega,fused_symm_mega,nvfp4_megamoe_hackable_tq,act,nvfp4_block16,bfloat16,nvfp4_block16,2048,4,256,8,7168,2048,1475.8,1452.3,1670.6,5551038.2

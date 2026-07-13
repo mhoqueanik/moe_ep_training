@@ -1,0 +1,256 @@
+==== tokens/rank=8 : training layer (autograd fwd) ====
+
+=== MoEEpTrainingLayer forward result ===
+  impl             : torch_bf16_autograd (routing+dispatch+FFN+combine timed)
+  geometry         : 4 GPUs (DP=4, EP=4, TP=1), 256 experts, top-8, hidden=7168, inter=2048, 8 tokens/rank
+  E2E latency (us) : p50=5250.0  min=5015.8  max=5782.9  (50 iters, 20 warmup, CUDA-event timed)
+  throughput       : 6095.3 tok/s
+BENCH_CSV,training,split,torch_dist_a2a,torch_bf16_autograd,no,bfloat16,bfloat16,bfloat16,8,4,256,8,7168,2048,5250.0,5015.8,5782.9,6095.3
+==== tokens/rank=8 : training layer (no-grad fwd) ====
+
+=== MoEEpTrainingLayer forward result ===
+  impl             : torch_bf16_nograd (routing+dispatch+FFN+combine timed)
+  geometry         : 4 GPUs (DP=4, EP=4, TP=1), 256 experts, top-8, hidden=7168, inter=2048, 8 tokens/rank
+  E2E latency (us) : p50=4466.8  min=4374.6  max=5416.4  (50 iters, 20 warmup, CUDA-event timed)
+  throughput       : 7164.0 tok/s
+BENCH_CSV,training,split,torch_dist_a2a,torch_bf16_nograd,no,bfloat16,bfloat16,bfloat16,8,4,256,8,7168,2048,4466.8,4374.6,5416.4,7164.0
+==== tokens/rank=8 : flashinfer deep_gemm_mega ====
+
+=== FlashInfer MoE-EP (mega) result ===
+  mega backend     : deep_gemm_mega
+  staging          : excluded (pre-quantized once; timed = compute only)
+  weight prep      : excluded (preprocessed at layer init)
+  geometry         : 4 GPUs (DP=4, EP=4, TP=1), 256 experts, top-8, hidden=7168, inter=2048, 8 tokens/rank
+  E2E latency (us) : p50=241.6  min=234.4  max=254.7  (50 iters, 20 warmup, CUDA-event timed)
+  throughput       : 132459.1 tok/s
+BENCH_CSV,mega,mega,fused_symm_mega,deep_gemm_mega,no,fp4_int8_block32,bfloat16,fp8_e4m3fn_block32,8,4,256,8,7168,2048,241.6,234.4,254.7,132459.1
+==== tokens/rank=8 : flashinfer nvfp4_cutedsl ====
+!!!! Iket is not enabled !!!!
+[fc12 stages] num_ab_stage=5 num_acc_stage=2 misc_budget=16416 c_bytes_total=8192 smem_cap=232448 token_back_standalone=False
+
+=== FlashInfer MoE-EP (mega) result ===
+  mega backend     : nvfp4_cutedsl
+  staging          : excluded (pre-quantized once; timed = compute only)
+  weight prep      : excluded (preprocessed at layer init)
+  geometry         : 4 GPUs (DP=4, EP=4, TP=1), 256 experts, top-8, hidden=7168, inter=2048, 8 tokens/rank
+  E2E latency (us) : p50=772.6  min=607.0  max=105113.1  (50 iters, 20 warmup, CUDA-event timed)
+  throughput       : 41419.9 tok/s
+BENCH_CSV,mega,mega,fused_symm_mega,nvfp4_cutedsl,no,nvfp4_block16,bfloat16,nvfp4_block16,8,4,256,8,7168,2048,772.6,607.0,105113.1,41419.9
+NVSHMEM v3.6.5
+!!!! Iket is not enabled !!!!
+[fc12 stages] num_ab_stage=5 num_acc_stage=2 misc_budget=16416 c_bytes_total=8192 smem_cap=232448 token_back_standalone=False
+!!!! Iket is not enabled !!!!
+[fc12 stages] num_ab_stage=5 num_acc_stage=2 misc_budget=16416 c_bytes_total=8192 smem_cap=232448 token_back_standalone=False
+!!!! Iket is not enabled !!!!
+[fc12 stages] num_ab_stage=5 num_acc_stage=2 misc_budget=16416 c_bytes_total=8192 smem_cap=232448 token_back_standalone=False
+==== tokens/rank=8 : flashinfer mxfp8_cutedsl ====
+!!!! Iket is not enabled !!!!
+
+=== FlashInfer MoE-EP (mega) result ===
+  mega backend     : mxfp8_cutedsl
+  staging          : excluded (pre-quantized once; timed = compute only)
+  weight prep      : excluded (preprocessed at layer init)
+  geometry         : 4 GPUs (DP=4, EP=4, TP=1), 256 experts, top-8, hidden=7168, inter=2048, 8 tokens/rank
+  E2E latency (us) : p50=806.1  min=787.7  max=1033.2  (50 iters, 20 warmup, CUDA-event timed)
+  throughput       : 39698.3 tok/s
+BENCH_CSV,mega,mega,fused_symm_mega,mxfp8_cutedsl,no,mxfp8_mxfp8_e4m3_block32,bfloat16,mxfp8_mxfp8_e4m3_block32,8,4,256,8,7168,2048,806.1,787.7,1033.2,39698.3
+!!!! Iket is not enabled !!!!
+!!!! Iket is not enabled !!!!
+!!!! Iket is not enabled !!!!
+NVSHMEM v3.6.5
+==== tokens/rank=64 : training layer (autograd fwd) ====
+
+=== MoEEpTrainingLayer forward result ===
+  impl             : torch_bf16_autograd (routing+dispatch+FFN+combine timed)
+  geometry         : 4 GPUs (DP=4, EP=4, TP=1), 256 experts, top-8, hidden=7168, inter=2048, 64 tokens/rank
+  E2E latency (us) : p50=6707.2  min=6436.3  max=6992.0  (50 iters, 20 warmup, CUDA-event timed)
+  throughput       : 38168.0 tok/s
+BENCH_CSV,training,split,torch_dist_a2a,torch_bf16_autograd,no,bfloat16,bfloat16,bfloat16,64,4,256,8,7168,2048,6707.2,6436.3,6992.0,38168.0
+==== tokens/rank=64 : training layer (no-grad fwd) ====
+
+=== MoEEpTrainingLayer forward result ===
+  impl             : torch_bf16_nograd (routing+dispatch+FFN+combine timed)
+  geometry         : 4 GPUs (DP=4, EP=4, TP=1), 256 experts, top-8, hidden=7168, inter=2048, 64 tokens/rank
+  E2E latency (us) : p50=5608.7  min=5447.5  max=6500.1  (50 iters, 20 warmup, CUDA-event timed)
+  throughput       : 45643.5 tok/s
+BENCH_CSV,training,split,torch_dist_a2a,torch_bf16_nograd,no,bfloat16,bfloat16,bfloat16,64,4,256,8,7168,2048,5608.7,5447.5,6500.1,45643.5
+==== tokens/rank=64 : flashinfer deep_gemm_mega ====
+
+=== FlashInfer MoE-EP (mega) result ===
+  mega backend     : deep_gemm_mega
+  staging          : excluded (pre-quantized once; timed = compute only)
+  weight prep      : excluded (preprocessed at layer init)
+  geometry         : 4 GPUs (DP=4, EP=4, TP=1), 256 experts, top-8, hidden=7168, inter=2048, 64 tokens/rank
+  E2E latency (us) : p50=316.1  min=310.4  max=329.6  (50 iters, 20 warmup, CUDA-event timed)
+  throughput       : 809798.6 tok/s
+BENCH_CSV,mega,mega,fused_symm_mega,deep_gemm_mega,no,fp4_int8_block32,bfloat16,fp8_e4m3fn_block32,64,4,256,8,7168,2048,316.1,310.4,329.6,809798.6
+==== tokens/rank=64 : flashinfer nvfp4_cutedsl ====
+!!!! Iket is not enabled !!!!
+[fc12 stages] num_ab_stage=5 num_acc_stage=2 misc_budget=16416 c_bytes_total=8192 smem_cap=232448 token_back_standalone=False
+
+=== FlashInfer MoE-EP (mega) result ===
+  mega backend     : nvfp4_cutedsl
+  staging          : excluded (pre-quantized once; timed = compute only)
+  weight prep      : excluded (preprocessed at layer init)
+  geometry         : 4 GPUs (DP=4, EP=4, TP=1), 256 experts, top-8, hidden=7168, inter=2048, 64 tokens/rank
+  E2E latency (us) : p50=836.1  min=671.8  max=111034.3  (50 iters, 20 warmup, CUDA-event timed)
+  throughput       : 306184.9 tok/s
+BENCH_CSV,mega,mega,fused_symm_mega,nvfp4_cutedsl,no,nvfp4_block16,bfloat16,nvfp4_block16,64,4,256,8,7168,2048,836.1,671.8,111034.3,306184.9
+!!!! Iket is not enabled !!!!
+[fc12 stages] num_ab_stage=5 num_acc_stage=2 misc_budget=16416 c_bytes_total=8192 smem_cap=232448 token_back_standalone=False
+NVSHMEM v3.6.5
+!!!! Iket is not enabled !!!!
+[fc12 stages] num_ab_stage=5 num_acc_stage=2 misc_budget=16416 c_bytes_total=8192 smem_cap=232448 token_back_standalone=False
+!!!! Iket is not enabled !!!!
+[fc12 stages] num_ab_stage=5 num_acc_stage=2 misc_budget=16416 c_bytes_total=8192 smem_cap=232448 token_back_standalone=False
+==== tokens/rank=64 : flashinfer mxfp8_cutedsl ====
+!!!! Iket is not enabled !!!!
+
+=== FlashInfer MoE-EP (mega) result ===
+  mega backend     : mxfp8_cutedsl
+  staging          : excluded (pre-quantized once; timed = compute only)
+  weight prep      : excluded (preprocessed at layer init)
+  geometry         : 4 GPUs (DP=4, EP=4, TP=1), 256 experts, top-8, hidden=7168, inter=2048, 64 tokens/rank
+  E2E latency (us) : p50=963.9  min=942.5  max=1148.6  (50 iters, 20 warmup, CUDA-event timed)
+  throughput       : 265599.8 tok/s
+BENCH_CSV,mega,mega,fused_symm_mega,mxfp8_cutedsl,no,mxfp8_mxfp8_e4m3_block32,bfloat16,mxfp8_mxfp8_e4m3_block32,64,4,256,8,7168,2048,963.9,942.5,1148.6,265599.8
+!!!! Iket is not enabled !!!!
+NVSHMEM v3.6.5
+!!!! Iket is not enabled !!!!
+!!!! Iket is not enabled !!!!
+==== tokens/rank=512 : training layer (autograd fwd) ====
+
+=== MoEEpTrainingLayer forward result ===
+  impl             : torch_bf16_autograd (routing+dispatch+FFN+combine timed)
+  geometry         : 4 GPUs (DP=4, EP=4, TP=1), 256 experts, top-8, hidden=7168, inter=2048, 512 tokens/rank
+  E2E latency (us) : p50=6820.1  min=6662.0  max=7150.7  (50 iters, 20 warmup, CUDA-event timed)
+  throughput       : 300289.0 tok/s
+BENCH_CSV,training,split,torch_dist_a2a,torch_bf16_autograd,no,bfloat16,bfloat16,bfloat16,512,4,256,8,7168,2048,6820.1,6662.0,7150.7,300289.0
+==== tokens/rank=512 : training layer (no-grad fwd) ====
+
+=== MoEEpTrainingLayer forward result ===
+  impl             : torch_bf16_nograd (routing+dispatch+FFN+combine timed)
+  geometry         : 4 GPUs (DP=4, EP=4, TP=1), 256 experts, top-8, hidden=7168, inter=2048, 512 tokens/rank
+  E2E latency (us) : p50=5821.3  min=5748.7  max=5991.4  (50 iters, 20 warmup, CUDA-event timed)
+  throughput       : 351808.8 tok/s
+BENCH_CSV,training,split,torch_dist_a2a,torch_bf16_nograd,no,bfloat16,bfloat16,bfloat16,512,4,256,8,7168,2048,5821.3,5748.7,5991.4,351808.8
+==== tokens/rank=512 : flashinfer deep_gemm_mega ====
+
+=== FlashInfer MoE-EP (mega) result ===
+  mega backend     : deep_gemm_mega
+  staging          : excluded (pre-quantized once; timed = compute only)
+  weight prep      : excluded (preprocessed at layer init)
+  geometry         : 4 GPUs (DP=4, EP=4, TP=1), 256 experts, top-8, hidden=7168, inter=2048, 512 tokens/rank
+  E2E latency (us) : p50=384.5  min=374.7  max=395.7  (50 iters, 20 warmup, CUDA-event timed)
+  throughput       : 5326010.1 tok/s
+BENCH_CSV,mega,mega,fused_symm_mega,deep_gemm_mega,no,fp4_int8_block32,bfloat16,fp8_e4m3fn_block32,512,4,256,8,7168,2048,384.5,374.7,395.7,5326010.1
+==== tokens/rank=512 : flashinfer nvfp4_cutedsl ====
+!!!! Iket is not enabled !!!!
+[fc12 stages] num_ab_stage=5 num_acc_stage=2 misc_budget=16416 c_bytes_total=8192 smem_cap=232448 token_back_standalone=False
+
+=== FlashInfer MoE-EP (mega) result ===
+  mega backend     : nvfp4_cutedsl
+  staging          : excluded (pre-quantized once; timed = compute only)
+  weight prep      : excluded (preprocessed at layer init)
+  geometry         : 4 GPUs (DP=4, EP=4, TP=1), 256 experts, top-8, hidden=7168, inter=2048, 512 tokens/rank
+  E2E latency (us) : p50=919.0  min=787.1  max=105873.5  (50 iters, 20 warmup, CUDA-event timed)
+  throughput       : 2228489.8 tok/s
+BENCH_CSV,mega,mega,fused_symm_mega,nvfp4_cutedsl,no,nvfp4_block16,bfloat16,nvfp4_block16,512,4,256,8,7168,2048,919.0,787.1,105873.5,2228489.8
+!!!! Iket is not enabled !!!!
+[fc12 stages] num_ab_stage=5 num_acc_stage=2 misc_budget=16416 c_bytes_total=8192 smem_cap=232448 token_back_standalone=False
+!!!! Iket is not enabled !!!!
+[fc12 stages] num_ab_stage=5 num_acc_stage=2 misc_budget=16416 c_bytes_total=8192 smem_cap=232448 token_back_standalone=False
+NVSHMEM v3.6.5
+!!!! Iket is not enabled !!!!
+[fc12 stages] num_ab_stage=5 num_acc_stage=2 misc_budget=16416 c_bytes_total=8192 smem_cap=232448 token_back_standalone=False
+==== tokens/rank=512 : flashinfer mxfp8_cutedsl ====
+!!!! Iket is not enabled !!!!
+
+=== FlashInfer MoE-EP (mega) result ===
+  mega backend     : mxfp8_cutedsl
+  staging          : excluded (pre-quantized once; timed = compute only)
+  weight prep      : excluded (preprocessed at layer init)
+  geometry         : 4 GPUs (DP=4, EP=4, TP=1), 256 experts, top-8, hidden=7168, inter=2048, 512 tokens/rank
+  E2E latency (us) : p50=1146.0  min=1127.5  max=1311.7  (50 iters, 20 warmup, CUDA-event timed)
+  throughput       : 1787110.5 tok/s
+BENCH_CSV,mega,mega,fused_symm_mega,mxfp8_cutedsl,no,mxfp8_mxfp8_e4m3_block32,bfloat16,mxfp8_mxfp8_e4m3_block32,512,4,256,8,7168,2048,1146.0,1127.5,1311.7,1787110.5
+NVSHMEM v3.6.5
+!!!! Iket is not enabled !!!!
+!!!! Iket is not enabled !!!!
+!!!! Iket is not enabled !!!!
+==== tokens/rank=2048 : training layer (autograd fwd) ====
+
+=== MoEEpTrainingLayer forward result ===
+  impl             : torch_bf16_autograd (routing+dispatch+FFN+combine timed)
+  geometry         : 4 GPUs (DP=4, EP=4, TP=1), 256 experts, top-8, hidden=7168, inter=2048, 2048 tokens/rank
+  E2E latency (us) : p50=7659.8  min=7519.1  max=7809.2  (50 iters, 20 warmup, CUDA-event timed)
+  throughput       : 1069483.0 tok/s
+BENCH_CSV,training,split,torch_dist_a2a,torch_bf16_autograd,no,bfloat16,bfloat16,bfloat16,2048,4,256,8,7168,2048,7659.8,7519.1,7809.2,1069483.0
+==== tokens/rank=2048 : training layer (no-grad fwd) ====
+
+=== MoEEpTrainingLayer forward result ===
+  impl             : torch_bf16_nograd (routing+dispatch+FFN+combine timed)
+  geometry         : 4 GPUs (DP=4, EP=4, TP=1), 256 experts, top-8, hidden=7168, inter=2048, 2048 tokens/rank
+  E2E latency (us) : p50=6787.8  min=6680.2  max=7270.0  (50 iters, 20 warmup, CUDA-event timed)
+  throughput       : 1206866.9 tok/s
+BENCH_CSV,training,split,torch_dist_a2a,torch_bf16_nograd,no,bfloat16,bfloat16,bfloat16,2048,4,256,8,7168,2048,6787.8,6680.2,7270.0,1206866.9
+==== tokens/rank=2048 : flashinfer deep_gemm_mega ====
+
+=== FlashInfer MoE-EP (mega) result ===
+  mega backend     : deep_gemm_mega
+  staging          : excluded (pre-quantized once; timed = compute only)
+  weight prep      : excluded (preprocessed at layer init)
+  geometry         : 4 GPUs (DP=4, EP=4, TP=1), 256 experts, top-8, hidden=7168, inter=2048, 2048 tokens/rank
+  E2E latency (us) : p50=863.5  min=845.8  max=890.7  (50 iters, 20 warmup, CUDA-event timed)
+  throughput       : 9486576.1 tok/s
+BENCH_CSV,mega,mega,fused_symm_mega,deep_gemm_mega,no,fp4_int8_block32,bfloat16,fp8_e4m3fn_block32,2048,4,256,8,7168,2048,863.5,845.8,890.7,9486576.1
+==== tokens/rank=2048 : flashinfer nvfp4_cutedsl ====
+!!!! Iket is not enabled !!!!
+[fc12 stages] num_ab_stage=5 num_acc_stage=2 misc_budget=16416 c_bytes_total=8192 smem_cap=232448 token_back_standalone=False
+
+=== FlashInfer MoE-EP (mega) result ===
+  mega backend     : nvfp4_cutedsl
+  staging          : excluded (pre-quantized once; timed = compute only)
+  weight prep      : excluded (preprocessed at layer init)
+  geometry         : 4 GPUs (DP=4, EP=4, TP=1), 256 experts, top-8, hidden=7168, inter=2048, 2048 tokens/rank
+  E2E latency (us) : p50=1845.8  min=1686.8  max=110555.9  (50 iters, 20 warmup, CUDA-event timed)
+  throughput       : 4438241.6 tok/s
+BENCH_CSV,mega,mega,fused_symm_mega,nvfp4_cutedsl,no,nvfp4_block16,bfloat16,nvfp4_block16,2048,4,256,8,7168,2048,1845.8,1686.8,110555.9,4438241.6
+!!!! Iket is not enabled !!!!
+[fc12 stages] num_ab_stage=5 num_acc_stage=2 misc_budget=16416 c_bytes_total=8192 smem_cap=232448 token_back_standalone=False
+!!!! Iket is not enabled !!!!
+[fc12 stages] num_ab_stage=5 num_acc_stage=2 misc_budget=16416 c_bytes_total=8192 smem_cap=232448 token_back_standalone=False
+NVSHMEM v3.6.5
+!!!! Iket is not enabled !!!!
+[fc12 stages] num_ab_stage=5 num_acc_stage=2 misc_budget=16416 c_bytes_total=8192 smem_cap=232448 token_back_standalone=False
+==== tokens/rank=2048 : flashinfer mxfp8_cutedsl ====
+!!!! Iket is not enabled !!!!
+
+=== FlashInfer MoE-EP (mega) result ===
+  mega backend     : mxfp8_cutedsl
+  staging          : excluded (pre-quantized once; timed = compute only)
+  weight prep      : excluded (preprocessed at layer init)
+  geometry         : 4 GPUs (DP=4, EP=4, TP=1), 256 experts, top-8, hidden=7168, inter=2048, 2048 tokens/rank
+  E2E latency (us) : p50=2187.9  min=2166.3  max=2284.9  (50 iters, 20 warmup, CUDA-event timed)
+  throughput       : 3744277.5 tok/s
+BENCH_CSV,mega,mega,fused_symm_mega,mxfp8_cutedsl,no,mxfp8_mxfp8_e4m3_block32,bfloat16,mxfp8_mxfp8_e4m3_block32,2048,4,256,8,7168,2048,2187.9,2166.3,2284.9,3744277.5
+NVSHMEM v3.6.5
+!!!! Iket is not enabled !!!!
+!!!! Iket is not enabled !!!!
+!!!! Iket is not enabled !!!!
+
+forward p50 latency (us) — 4 GPUs, 256 experts, top-8, hidden=7168, inter=2048
+
+ tokens/rank |        deep_gemm_mega |         mxfp8_cutedsl |         nvfp4_cutedsl |   torch_bf16_autograd |     torch_bf16_nograd
+---------------------------------------------------------------------------------------------------------------------------------------
+           8 |                 241.6 |                 806.1 |                 772.6 |                5250.0 |                4466.8
+          64 |                 316.1 |                 963.9 |                 836.1 |                6707.2 |                5608.7
+         512 |                 384.5 |                1146.0 |                 919.0 |                6820.1 |                5821.3
+        2048 |                 863.5 |                2187.9 |                1845.8 |                7659.8 |                6787.8
+
+slowdown vs fastest flashinfer backend:
+       8 tokens/rank: torch_bf16_autograd: 21.7x, torch_bf16_nograd: 18.5x
+      64 tokens/rank: torch_bf16_autograd: 21.2x, torch_bf16_nograd: 17.7x
+     512 tokens/rank: torch_bf16_autograd: 17.7x, torch_bf16_nograd: 15.1x
+    2048 tokens/rank: torch_bf16_autograd: 8.9x, torch_bf16_nograd: 7.9x
+
