@@ -1,0 +1,3 @@
+[submodule "cutedsl_megamoe"]
+	path = cutedsl_megamoe
+	url = https://gitlab-master.nvidia.com/bangyus/cutedsl_megamoe
