@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+
+bench/results/
+*.nsys-rep
+*.sqlite
